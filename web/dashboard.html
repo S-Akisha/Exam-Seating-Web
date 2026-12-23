@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+            margin: 0;
+        }
+
+        .header {
+            background: #2466b2;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 18px;
+            background: #2466b2;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background: #174a85;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: #d93636;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .logout:hover {
+            background: #a82020;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>EXAM SEATING ARRANGEMENT</h1>
+        <h2>ADMIN DASHBOARD</h2>
+        <h3>Welcome, Admin!</h3>
+    </div>
+
+    <div class="container">
+
+        <h2>MANAGEMENT MODULES</h2>
+
+        <div class="menu">
+
+            <a href="student.html">Student Management</a>
+
+            <a href="exam.html">Exam Management</a>
+
+            <a href="room.html">Room Management</a>
+
+            <a href="seatallocation.html">Seat Allocation</a>
+
+            <a href="ViewSeatAllocationServlet">View Seating</a>
+
+            <a href="hallticket.html">Hall Ticket Generation</a>
+
+            <a href="report.html">Reports</a>
+
+        </div>
+
+        <a class="logout" href="login.html">Logout</a>
+
+    </div>
+
+</body>
+</html>

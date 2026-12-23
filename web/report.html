@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Reports Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+        }
+
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 7px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .generate { background: green; }
+        .reset { background: gray; }
+        .view { background: purple; }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>EXAM REPORT MANAGEMENT</h2>
+
+    <form method="post" action="ExamReportServlet">
+
+        <input type="number" name="report_id"
+               placeholder="Report ID" required>
+
+        <input type="number" name="exam_id"
+               placeholder="Exam ID" required>
+
+        <button class="generate" type="submit">
+            Generate
+        </button>
+
+        <button class="reset" type="reset">
+            Reset
+        </button>
+
+        <button class="view" type="button"
+                onclick="window.open('ViewExamReportServlet','_blank')">
+            View
+        </button>
+
+    </form>
+
+    <br>
+    <a href="dashboard.html">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

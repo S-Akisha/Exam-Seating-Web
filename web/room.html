@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+        }
+
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 7px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add { background: green; }
+        .delete { background: red; }
+        .update { background: blue; }
+        .reset { background: gray; }
+        .view { background: purple; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>ROOM MANAGEMENT</h2>
+
+    <form method="post"
+          onsubmit="return validateRoomForm(event)">
+
+        <input type="number" name="room_id"
+               placeholder="Room ID (for Update/Delete)">
+
+        <input type="text" name="room_number"
+               placeholder="Room Number" required>
+
+        <input type="number" name="capacity"
+               placeholder="Capacity" required>
+
+        <input type="text" name="building"
+               placeholder="Building" required>
+
+        <input type="number" name="floor"
+               placeholder="Floor" required>
+
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option>AI&DS</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>IT</option>
+            <option>EEE</option>
+        </select>
+
+        <button class="add" type="submit"
+                formaction="RoomServlet">
+            Add
+        </button>
+
+        <button class="delete" type="submit"
+                formaction="DeleteRoomServlet"
+                formnovalidate>
+            Delete
+        </button>
+
+        <button class="update" type="submit"
+                formaction="UpdateRoomServlet"
+                formnovalidate>
+            Update
+        </button>
+
+        <button class="reset" type="reset">
+            Reset
+        </button>
+
+        <button class="view" type="submit"
+                formaction="ViewRoomsServlet"
+                formmethod="get"
+                formtarget="_blank"
+                formnovalidate>
+            View
+        </button>
+
+    </form>
+
+    <br>
+    <a href="dashboard.html">Back to Dashboard</a>
+
+</div>
+
+<script>
+function validateRoomForm(event) {
+    const id = document.querySelector('[name="room_id"]').value.trim();
+    const action = event.submitter;
+
+    if (action.classList.contains("delete") ||
+        action.classList.contains("update")) {
+        if (id === "") {
+            alert("Please enter Room ID.");
+            return false;
+        }
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>
