@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Exam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            text-align: center;
+            margin: 0;
+        }
+        .container {
+            width: 450px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+        h2 { color: #2466b2; margin-bottom: 25px; }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 11px 20px;
+            margin: 7px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .delete { background: #dc3545; }
+        .reset { background: #6c757d; }
+        .view { background: #7545a5; }
+        button:hover { opacity: 0.85; }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2466b2;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>DELETE EXAM</h2>
+
+    <form method="post" action="DeleteExamServlet">
+        <input type="number" name="exam_id"
+               placeholder="Enter Exam ID" required>
+
+        <br>
+
+        <button type="submit" class="delete">Delete</button>
+        <button type="reset" class="reset">Reset</button>
+
+        <button type="button" class="view"
+                onclick="window.open('ViewExamsServlet', '_blank')">
+            View
+        </button>
+    </form>
+
+    <a href="dashboard.html">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

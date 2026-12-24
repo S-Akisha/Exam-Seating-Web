@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hall Ticket Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+        }
+
+        .container {
+            width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 7px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .generate { background: green; }
+        .reset { background: gray; }
+        .view { background: purple; }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>HALL TICKET MANAGEMENT</h2>
+
+    <form method="post" action="HallTicketServlet">
+
+        <input type="number" name="ticket_id"
+               placeholder="Ticket ID" required>
+
+        <input type="text" name="register_no"
+               placeholder="Register Number" required>
+
+        <input type="text" name="student_name"
+               placeholder="Student Name" required>
+
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option>AI&DS</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>IT</option>
+            <option>EEE</option>
+        </select>
+
+        <input type="text" name="exam_name"
+               placeholder="Exam Name" required>
+
+        <input type="date" name="exam_date" required>
+
+        <select name="session" required>
+            <option value="">Select Session</option>
+            <option>FN</option>
+            <option>AN</option>
+        </select>
+
+        <input type="text" name="room_number"
+               placeholder="Room Number" required>
+
+        <input type="text" name="seat_number"
+               placeholder="Seat Number" required>
+
+        <button class="generate" type="submit">
+            Generate
+        </button>
+
+        <button class="reset" type="reset">
+            Reset
+        </button>
+
+        <button class="view" type="submit"
+                formaction="ViewHallTicketsServlet"
+                formmethod="get"
+                formtarget="_blank"
+                formnovalidate>
+            View
+        </button>
+
+    </form>
+
+    <br>
+    <a href="dashboard.html">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
